@@ -7,6 +7,8 @@ Use Ink when the user asks it to write from a prompt or rewrite supplied text. I
 
 Strength defaults to balanced. Set settings.strength to light or strong when the person requests it.
 
+Looped (ink-looped-1) is the newer writer for shared balanced and strong rewrites. Classic (ink-241126) is the earlier writer for any shared strength and Write. Omit model for automatic routing. Pass the other ID when the person asks to switch. REST direct mode uses Looped when the request fits its context and generation budgets and Classic for larger prompts.
+
 Ink silently checks rewrite meaning with OpenAI when configured. Every changed candidate is checked, including retries. A meaning finding can use the section's single shared retry, with source-quote hints. Deterministic guards take precedence when choosing a candidate, then fewer material or critical findings win, with the retry winning a tie. Light and balanced deliver persistent meaning problems silently. Strong keeps and refunds a source section through sections_kept only when the chosen candidate still has a critical added claim, changed fact or speaker problem. Material findings are delivered silently; dropped findings can trigger a retry and affect selection but do not keep source by themselves. Unavailable checks fail open. Older saved policies keep their behavior.
 
 On numbers_added, deliver the output with the warning "Check numbers before use." and mention needs_review. Do not retry automatically.
