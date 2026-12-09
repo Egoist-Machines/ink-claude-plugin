@@ -9,11 +9,18 @@ Strength defaults to balanced. Set settings.strength to light or strong when the
 
 Looped (ink-looped-1) is the newer writer for shared balanced and strong rewrites. Classic (ink-241126) is the earlier writer for any shared strength and Write. Omit model for automatic routing. Pass the other ID when the person asks to switch. REST direct mode uses Looped when the request fits its context and generation budgets and Classic for larger prompts.
 
-Ink silently checks rewrite meaning with OpenAI when configured. Every changed candidate is checked, including retries. A meaning finding can use the section's single shared retry, with source-quote hints. Deterministic guards take precedence when choosing a candidate, then fewer material or critical findings win, with the retry winning a tie. Light and balanced deliver persistent meaning problems silently. Strong keeps and refunds a source section through sections_kept only when the chosen candidate still has a critical added claim, changed fact or speaker problem. Material findings are delivered silently; dropped findings can trigger a retry and affect selection but do not keep source by themselves. Unavailable checks fail open. Older saved policies keep their behavior.
+Ink checks rewrite meaning with OpenAI when configured and can retry a section. If the meaning check rejects the delivered rewrite, the result is needs_review with meaning_flagged. An unavailable score produces no meaning warning. Older Strong policies can keep and refund a source section through sections_kept when a critical added claim, changed fact or speaker problem persists.
 
 On numbers_added, deliver the output with the warning "Check numbers before use." and mention needs_review. Do not retry automatically.
 On details_added, deliver the output with its warning listing added details. Do not retry automatically.
 On first_person_added, deliver the output with its warning listing added first-person words. Do not retry automatically.
+On output_longer, deliver the output with the warning message and mention needs_review. Do not retry automatically.
+On output_shorter, deliver the output with the warning message and mention needs_review. Do not retry automatically.
+On names_changed, deliver the output with the warning message listing the names and mention needs_review. Do not retry automatically.
+On repeated_text, deliver the output with the warning message and mention needs_review. Do not retry automatically.
+On meaning_flagged, deliver the output with the warning "The meaning may have changed. Compare with your draft." and mention needs_review. Do not retry automatically.
+
+When status is needs_review and warnings is empty, relay "Review the rewrite before use."
 
 The first-person rule applies to the new rewrite policy. Personal narration anywhere in the whole source disables first-person prevention and checking. Code, contacts and active template placeholders are excluded. Straight or curly double quotes and Markdown blockquotes mark quotations; single quotes do not. Pronouns and contractions are matched case-insensitively, including lowercase i, apart from list and index syntax. A standalone I is a numeral only after a numbering word or name, such as World War, Phase, Part, Chapter, Type, Book, Class, Henry or Elizabeth, and before punctuation, a closing bracket, a line end or the end of text. A following word counts as personal, including World War I ended. and Phase I trials. Uppercase US is the country only when at least one of the three words on either side contains a lowercase letter; all-caps US counts as first person. U.S. is excluded.
 
